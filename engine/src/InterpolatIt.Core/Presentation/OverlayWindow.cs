@@ -29,6 +29,8 @@ public sealed class OverlayWindow : IDisposable
     internal const uint ExtendedStyle = User32.WS_EX_LAYERED | User32.WS_EX_TRANSPARENT | User32.WS_EX_NOACTIVATE
                                         | User32.WS_EX_TOOLWINDOW | User32.WS_EX_NOREDIRECTIONBITMAP;
 
+    internal const uint TopmostExtendedStyle = ExtendedStyle | User32.WS_EX_TOPMOST;
+
     /// <summary>Fully opaque: an alpha below 255 rules out direct flip (and changes how the picture is blended).</summary>
     internal const byte LayerAlpha = 255;
 
@@ -41,6 +43,7 @@ public sealed class OverlayWindow : IDisposable
 
     public nint Handle { get; private set; }
     public nint Owner { get; }
+    public bool IsUnownedTopmost { get; private set; }
     public bool IsCloaked => _cloaked;
     public RECT Bounds => _bounds;
 
@@ -58,8 +61,19 @@ public sealed class OverlayWindow : IDisposable
     {
         try
         {
-            _window = new Win32Window("InterpolatItOverlay", "Interpolate-it overlay", User32.WS_POPUP, ExtendedStyle,
-                _bounds.Left, _bounds.Top, Math.Max(1, _bounds.Width), Math.Max(1, _bounds.Height), Owner, Handler);
+            try
+            {
+                _window = new Win32Window("InterpolatItOverlay", "Interpolate-it overlay", User32.WS_POPUP, ExtendedStyle,
+                    _bounds.Left, _bounds.Top, Math.Max(1, _bounds.Width), Math.Max(1, _bounds.Height), Owner, Handler);
+            }
+            catch (InvalidOperationException ex) when (Owner != 0 && ex.Message.Contains("CreateWindowEx failed (5)", StringComparison.Ordinal))
+            {
+                // Protected / elevated game windows reject cross-process ownership (ERROR_ACCESS_DENIED = 5).
+                // Fall back to an unowned topmost click-through overlay (cloaked when the game leaves foreground).
+                IsUnownedTopmost = true;
+                _window = new Win32Window("InterpolatItOverlay", "Interpolate-it overlay", User32.WS_POPUP, TopmostExtendedStyle,
+                    _bounds.Left, _bounds.Top, Math.Max(1, _bounds.Width), Math.Max(1, _bounds.Height), 0, Handler);
+            }
             Handle = _window.Handle;
             User32.SetLayeredWindowAttributes(Handle, 0, LayerAlpha, User32.LWA_ALPHA);
             Dwm.SetCloak(Handle, true);                                 // visible to the system, invisible on screen
@@ -132,9 +146,9 @@ public sealed class OverlayWindow : IDisposable
         }
         if (!_cloaked && !IsAboveOwner())
         {
-            // Directly above the target, not above everything: other applications' windows keep their place.
-            nint above = User32.GetWindow(Owner, User32.GW_HWNDPREV);
-            User32.SetWindowPos(Handle, above, 0, 0, 0, 0,
+            // Directly above the target (or topmost when unowned fallback is active), without stealing focus.
+            nint insertAfter = IsUnownedTopmost ? User32.HWND_TOPMOST : User32.GetWindow(Owner, User32.GW_HWNDPREV);
+            User32.SetWindowPos(Handle, insertAfter, 0, 0, 0, 0,
                 User32.SWP_NOMOVE | User32.SWP_NOSIZE | User32.SWP_NOACTIVATE | User32.SWP_ASYNCWINDOWPOS);
             problem = "it was underneath its target";
         }

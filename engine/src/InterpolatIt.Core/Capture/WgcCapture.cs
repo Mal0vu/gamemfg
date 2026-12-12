@@ -130,7 +130,17 @@ public sealed class WgcCapture : IDisposable
             }
 
             var interop = GraphicsCaptureItem.As<IGraphicsCaptureItemInterop>();
-            nint itemPointer = interop.CreateForWindow(hwnd, in IidGraphicsCaptureItem);
+            nint itemPointer;
+            try
+            {
+                itemPointer = interop.CreateForWindow(hwnd, in IidGraphicsCaptureItem);
+            }
+            catch (Exception e) when (e is UnauthorizedAccessException || (e is COMException com && com.HResult == unchecked((int)0x80070005)))
+            {
+                throw new InvalidOperationException(
+                    "Access denied capturing the game window (it likely runs as administrator or is protected by anti-cheat). " +
+                    "Close the app and run AIVideoFrameGeneration.exe as Administrator.", e);
+            }
             try { item = GraphicsCaptureItem.FromAbi(itemPointer); }
             finally { Marshal.Release(itemPointer); }
             item.Closed += OnClosed;

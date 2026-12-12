@@ -96,6 +96,7 @@ public static unsafe partial class User32
     public const uint SWP_NOSIZE = 0x1, SWP_NOMOVE = 0x2, SWP_NOZORDER = 0x4, SWP_NOACTIVATE = 0x10,
         SWP_SHOWWINDOW = 0x40, SWP_HIDEWINDOW = 0x80, SWP_NOOWNERZORDER = 0x200, SWP_NOSENDCHANGING = 0x400,
         SWP_ASYNCWINDOWPOS = 0x4000;
+    public static readonly nint HWND_TOPMOST = -1;
     public const int SW_HIDE = 0, SW_SHOWNOACTIVATE = 4, SW_SHOW = 5, SW_SHOWNA = 8;
     public const uint LWA_ALPHA = 0x2;
     public const uint GA_ROOT = 2, GA_ROOTOWNER = 3;

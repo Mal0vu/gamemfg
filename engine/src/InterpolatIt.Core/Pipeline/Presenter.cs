@@ -133,7 +133,7 @@ internal sealed class Presenter
                     ctx.RequestStop("the target window was closed");
                     break;
                 }
-                bool coverable = target.Coverable && ctx.Enabled;
+                bool coverable = CanCover(in target, ctx.Enabled, ctx.Overlay.IsUnownedTopmost);
                 if (coverable && (target.Bounds.Width != ctx.ContentWidth || target.Bounds.Height != ctx.ContentHeight))
                     coverable = false;      // the capture has not caught up with a resize yet
                 if (!coverable)
@@ -314,7 +314,7 @@ internal sealed class Presenter
                     ctx.RequestStop("the target window was closed");
                     break;
                 }
-                bool coverable = target.Coverable && ctx.Enabled;
+                bool coverable = CanCover(in target, ctx.Enabled, ctx.Overlay.IsUnownedTopmost);
                 if (coverable && (target.Bounds.Width != ctx.ContentWidth || target.Bounds.Height != ctx.ContentHeight))
                     coverable = false;      // the capture has not caught up with a resize yet
                 if (!coverable)
@@ -511,4 +511,7 @@ internal sealed class Presenter
             frame?.FrameA ?? -1, frame?.FrameB ?? -1, frame?.T ?? 0, late, queue, ctx.Overlay.IsCloaked, lag, presentId,
             hasStats ? s.PresentCount : 0, hasStats ? s.PresentRefreshCount : 0, hasStats ? s.SyncRefreshCount : 0, syncTime);
     }
+
+    internal static bool CanCover(in Capture.TargetState target, bool enabled, bool unownedTopmost)
+        => target.Coverable && enabled && (!unownedTopmost || target.IsForeground);
 }

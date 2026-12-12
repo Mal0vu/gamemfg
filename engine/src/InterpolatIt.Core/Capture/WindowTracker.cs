@@ -10,6 +10,9 @@ public readonly record struct TargetState(bool Exists, bool Minimized, bool Visi
     /// <summary>A borderless target matching the physical monitor rather than an ordinary maximized window.</summary>
     public bool IsFullscreen { get; init; }
 
+    /// <summary>True when the target window (or one of its owned popups) currently has foreground focus.</summary>
+    public bool IsForeground { get; init; }
+
     /// <summary>The overlay may cover the target: it is there, shown, responsive and not being dragged or resized.</summary>
     public bool Coverable => Exists && Visible && !Minimized && !InMoveSize && !Hung && !Bounds.IsEmpty;
 }
@@ -58,7 +61,12 @@ public sealed class WindowTracker
                 && Math.Abs(bounds.Right - m.Right) <= Slack && Math.Abs(bounds.Bottom - m.Bottom) <= Slack
                 && (User32.GetStyle(_hwnd) & User32.WS_CAPTION) == 0;
         }
+        nint fg = User32.GetForegroundWindow();
+        bool isForeground = fg == _hwnd || (fg != 0 && User32.GetAncestor(fg, User32.GA_ROOT) == _hwnd);
         return new TargetState(true, minimized, visible, moving, hung, fills || User32.IsZoomed(_hwnd), bounds)
-            { IsFullscreen = fullscreen };
+        {
+            IsFullscreen = fullscreen,
+            IsForeground = isForeground,
+        };
     }
 }

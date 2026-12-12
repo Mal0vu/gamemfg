@@ -1,3 +1,4 @@
+using InterpolatIt.Core.Capture;
 using InterpolatIt.Core.Native;
 using InterpolatIt.Core.Pipeline;
 using InterpolatIt.Core.Presentation;
@@ -211,6 +212,22 @@ public class PresentationTests
         Assert.NotEqual(0u, style & User32.WS_EX_TOOLWINDOW);
         Assert.NotEqual(0u, style & User32.WS_EX_NOREDIRECTIONBITMAP);
         Assert.Equal(255, OverlayWindow.LayerAlpha);
+
+        uint topmost = OverlayWindow.TopmostExtendedStyle;
+        Assert.Equal(style | User32.WS_EX_TOPMOST, topmost);
+    }
+
+    [Fact]
+    public void An_unowned_topmost_overlay_covers_only_while_the_target_is_foreground()
+    {
+        var bounds = new RECT { Left = 0, Top = 0, Right = 1920, Bottom = 1080 };
+        var backgroundTarget = new TargetState(true, false, true, false, false, true, bounds) { IsForeground = false };
+        var foregroundTarget = backgroundTarget with { IsForeground = true };
+
+        Assert.True(Presenter.CanCover(in backgroundTarget, enabled: true, unownedTopmost: false));
+        Assert.False(Presenter.CanCover(in backgroundTarget, enabled: true, unownedTopmost: true));
+        Assert.True(Presenter.CanCover(in foregroundTarget, enabled: true, unownedTopmost: true));
+        Assert.False(Presenter.CanCover(in foregroundTarget, enabled: false, unownedTopmost: true));
     }
 
     // ---- sync mode plumbing --------------------------------------------------------------------------------
