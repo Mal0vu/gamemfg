@@ -20,12 +20,14 @@
     <!-- One predictable output tree: artifacts\bin\<project>\<configuration>\ -->
     <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
 
-    <Product>AI Frame Generator</Product>
+    <Product>AI Game Frame Generator</Product>
     <Version>1.2.0</Version>
-    <Authors>bozsi-debug</Authors>
-    <Company>bozsi-debug</Company>
+    <Authors>Malovu</Authors>
+    <Company>Malovu</Company>
     <Copyright>Free and open source under the MIT License. Based on Interpolate-it by Erik Robberts.</Copyright>
     <!-- The version as people see it (About window, file properties), without the commit hash the SDK appends. -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <EnableSourceLink>false</EnableSourceLink>
   </PropertyGroup>
 </Project>
