@@ -1,0 +1,31 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!-- x64 only: the GPU pipeline and the ONNX Runtime natives are 64-bit. -->
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+
+    <!-- Real-time presentation loop: background GC, no server GC, profile-guided tiering. -->
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <TieredPGO>true</TieredPGO>
+    <InvariantGlobalization>true</InvariantGlobalization>
+
+    <!-- One predictable output tree: artifacts\bin\<project>\<configuration>\ -->
+    <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
+
+    <Product>AI Frame Generator</Product>
+    <Version>1.2.0</Version>
+    <Authors>bozsi-debug</Authors>
+    <Company>bozsi-debug</Company>
+    <Copyright>Free and open source under the MIT License. Based on Interpolate-it by Erik Robberts.</Copyright>
+    <!-- The version as people see it (About window, file properties), without the commit hash the SDK appends. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

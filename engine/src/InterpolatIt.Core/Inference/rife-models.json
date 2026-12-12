@@ -1,0 +1,213 @@
+{
+  "default": "rife-v4.6",
+  "models": [
+    {
+      "id": "rife-v4.6",
+      "displayName": "RIFE 4.6",
+      "version": "4.6",
+      "tooltip": "model.live",
+      "needsTimestep": true,
+      "multiple": 64,
+      "timestepMin": 0.05,
+      "license": "MIT",
+      "credit": "hzwer/Practical-RIFE",
+      "weights": "https://github.com/HolyWu/vs-rife/releases/download/model/flownet_v4.6.pkl",
+      "weightsSha256": "008646e761f0e67cb77f0c6c44cfe3c3e5a05d9d9465311b9681ca650ce030db",
+      "status": "available",
+      "reason": null,
+      "files": {
+        "fp16": {
+          "path": "rife-v4.6-flow-fp16.onnx",
+          "sha256": "bc043280edee97eb5075221b8508e81daad363b6791c213def8a334b44868fe9",
+          "bytes": 10935413
+        },
+        "fp32": {
+          "path": "rife-v4.6-flow-fp32.onnx",
+          "sha256": "82a8b7b95b19ea1f32d19ec75303cac86b89b3d2c212aefa941eeb3a334fa54d",
+          "bytes": 21541743
+        }
+      }
+    },
+    {
+      "id": "rife-v4.7",
+      "displayName": "RIFE 4.7",
+      "version": "4.7",
+      "tooltip": "model.anime",
+      "needsTimestep": true,
+      "multiple": 64,
+      "timestepMin": 0.05,
+      "license": "MIT",
+      "credit": "hzwer/Practical-RIFE",
+      "weights": "https://github.com/HolyWu/vs-rife/releases/download/model/flownet_v4.7.pkl",
+      "weightsSha256": "fcf3492b10f17fb035156ea4177ed87b1f517eae54fe4500e878f5d186043d5e",
+      "status": "available",
+      "reason": null,
+      "files": {
+        "fp16": {
+          "path": "rife-v4.7-flow-fp16.onnx",
+          "sha256": "15856a1e119db4f7182578cf01a578dbfacc6db60accbfabf0226551c6be8eae",
+          "bytes": 10986670
+        }
+      }
+    },
+    {
+      "id": "rife-v4.9",
+      "displayName": "RIFE 4.9",
+      "version": "4.9",
+      "tooltip": "model.live",
+      "needsTimestep": true,
+      "multiple": 64,
+      "timestepMin": 0.1,
+      "license": "MIT",
+      "credit": "hzwer/Practical-RIFE",
+      "weights": "https://github.com/HolyWu/vs-rife/releases/download/model/flownet_v4.9.pkl",
+      "weightsSha256": "ef91580a020abb7ddfbd3a51573dc395cf2c2a9530ff653ef3f8a1fc6845857f",
+      "status": "available",
+      "reason": null,
+      "files": {
+        "fp16": {
+          "path": "rife-v4.9-flow-fp16.onnx",
+          "sha256": "68ce7e2dda3e210df8da14922bd00a18c2f1352c227fb7985e0c5191986e530e",
+          "bytes": 10986670
+        }
+      }
+    },
+    {
+      "id": "rife-v4.10",
+      "displayName": "RIFE 4.10",
+      "version": "4.10",
+      "tooltip": "model.anime",
+      "needsTimestep": true,
+      "multiple": 64,
+      "timestepMin": 0.1,
+      "license": "MIT",
+      "credit": "hzwer/Practical-RIFE",
+      "weights": "https://github.com/HolyWu/vs-rife/releases/download/model/flownet_v4.10.pkl",
+      "weightsSha256": "056cfec383443884c84bd136ac4c2361981207619e4759fdcda7f2dfd212722a",
+      "status": "available",
+      "reason": null,
+      "files": {
+        "fp16": {
+          "path": "rife-v4.10-flow-fp16.onnx",
+          "sha256": "d2d954e585987cbaa12ef2624b3136b420c72fa943e1fe03bf0b2a42dc133738",
+          "bytes": 11078588
+        }
+      }
+    },
+    {
+      "id": "rife-v4.22",
+      "displayName": "RIFE 4.22",
+      "version": "4.22",
+      "tooltip": "model.general",
+      "needsTimestep": true,
+      "multiple": 64,
+      "timestepMin": 0.1,
+      "license": "MIT",
+      "credit": "hzwer/Practical-RIFE",
+      "weights": "https://github.com/HolyWu/vs-rife/releases/download/model/flownet_v4.22.pkl",
+      "weightsSha256": "549df85a6e5b55c4488864b21d4c9b35f415070bbb62c22c3cb6bf788c3d4af5",
+      "status": "available",
+      "reason": null,
+      "files": {
+        "fp16": {
+          "path": "rife-v4.22-flow-fp16.onnx",
+          "sha256": "8c956a00f23687d2d210d3f91b5e85a91d584fd97c08a00624b82f9c3cd76d08",
+          "bytes": 18998140
+        }
+      }
+    },
+    {
+      "id": "rife-v4.22.lite",
+      "displayName": "RIFE 4.22 lite",
+      "version": "4.22.lite",
+      "tooltip": "model.lite",
+      "needsTimestep": true,
+      "multiple": 64,
+      "timestepMin": 0.1,
+      "license": "MIT",
+      "credit": "hzwer/Practical-RIFE",
+      "weights": "https://github.com/HolyWu/vs-rife/releases/download/model/flownet_v4.22.lite.pkl",
+      "weightsSha256": "8f6fb9105ba9e946762ee7190acbca3ca1cf14193eb81ca0955d492fb8558692",
+      "status": "available",
+      "reason": null,
+      "files": {
+        "fp16": {
+          "path": "rife-v4.22.lite-flow-fp16.onnx",
+          "sha256": "191eddb16285a72f9c6a03fd4c8453272060d8c7bc649347ccd5d3d6f002be79",
+          "bytes": 10085388
+        }
+      }
+    },
+    {
+      "id": "rife-v4.25",
+      "displayName": "RIFE 4.25",
+      "version": "4.25",
+      "tooltip": "model.recommended",
+      "needsTimestep": true,
+      "multiple": 64,
+      "timestepMin": 0.1,
+      "license": "MIT",
+      "credit": "hzwer/Practical-RIFE",
+      "weights": "https://github.com/HolyWu/vs-rife/releases/download/model/flownet_v4.25.pkl",
+      "weightsSha256": "6615790efd627772917205db291f51cd392528a157ecbb2ecaeec3bff8eb6de2",
+      "status": "available",
+      "reason": null,
+      "files": {
+        "fp16": {
+          "path": "rife-v4.25-flow-fp16.onnx",
+          "sha256": "d3230c9a44e296fc48eee80fbc5a2919586bd938a67736d8e5aa4ad78bcb2359",
+          "bytes": 11762370
+        },
+        "fp32": {
+          "path": "rife-v4.25-flow-fp32.onnx",
+          "sha256": "6c2757108ad0ef754f0499af30e6efdac80adcb89843bc61cedad8f2e74bda35",
+          "bytes": 23083030
+        }
+      }
+    },
+    {
+      "id": "rife-v4.25.lite",
+      "displayName": "RIFE 4.25 lite",
+      "version": "4.25.lite",
+      "tooltip": "model.lite",
+      "needsTimestep": true,
+      "multiple": 128,
+      "timestepMin": 0.1,
+      "license": "MIT",
+      "credit": "hzwer/Practical-RIFE",
+      "weights": "https://github.com/HolyWu/vs-rife/releases/download/model/flownet_v4.25.lite.pkl",
+      "weightsSha256": "81cdba223fe72a120130cc8552e5d2ecac824259d406f0c15323b3decf96b8b1",
+      "status": "available",
+      "reason": null,
+      "files": {
+        "fp16": {
+          "path": "rife-v4.25.lite-flow-fp16.onnx",
+          "sha256": "d15034ae4418b77fcee22d631da18e79c921b987ef06ba853dc749edee37b1bf",
+          "bytes": 11680649
+        }
+      }
+    },
+    {
+      "id": "rife-v4.26",
+      "displayName": "RIFE 4.26",
+      "version": "4.26",
+      "tooltip": "model.newest",
+      "needsTimestep": true,
+      "multiple": 64,
+      "timestepMin": 0.1,
+      "license": "MIT",
+      "credit": "hzwer/Practical-RIFE",
+      "weights": "https://github.com/HolyWu/vs-rife/releases/download/model/flownet_v4.26.pkl",
+      "weightsSha256": "45c7f74156704769dc9f85cfcaf8552e1e926f9399dcfa3a553dee88fac6f53f",
+      "status": "available",
+      "reason": null,
+      "files": {
+        "fp16": {
+          "path": "rife-v4.26-flow-fp16.onnx",
+          "sha256": "e25a4cad9d91987de159de988391ecdae1aa314468c9aa721530d029b779ab6b",
+          "bytes": 11764801
+        }
+      }
+    }
+  ]
+}

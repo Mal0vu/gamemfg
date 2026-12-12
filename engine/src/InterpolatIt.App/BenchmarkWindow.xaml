@@ -1,0 +1,27 @@
+<Window x:Class="InterpolatIt.App.BenchmarkWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Benchmark" Width="760" Height="600" MinWidth="520" MinHeight="420"
+        Background="#14191A" Foreground="#E7EFE9" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DockPanel Margin="24">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Benchmark" FontSize="22" FontWeight="SemiBold"/>
+            <TextBlock x:Name="IntroText" TextWrapping="Wrap" Margin="0,10,0,0"
+                       Text="Measures how the selected graphics card runs frame generation. A test window opens and runs a built-in test scene at 24 FPS. The app adds frames first with the engine it uses for frame generation (TensorRT on NVIDIA RTX cards when it is installed), then with DirectML for comparison. It takes about a minute, the first TensorRT run on a card up to a few minutes more. Please leave the test window open until it closes by itself."/>
+            <TextBlock TextWrapping="Wrap" Margin="0,8,0,0" Foreground="#A5B6AD"
+                       Text="Nothing is sent anywhere. At the end you can share the result on GitHub yourself: the button opens a filled-in issue page in your browser, and you decide whether to submit it. It contains the graphics card, driver, Windows version, display and the measured numbers, nothing else."/>
+            <TextBlock x:Name="ProgressText" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,16,0,6"/>
+        </StackPanel>
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button x:Name="StartButton" Content="Start benchmark" Click="Start_Click" MinWidth="150"
+                    Background="#94DF52" Foreground="#142006" FontWeight="SemiBold"/>
+            <Button x:Name="CopyButton" Content="Copy result" Click="Copy_Click" Margin="10,0,0,0" IsEnabled="False"/>
+            <Button x:Name="ShareButton" Content="Share on GitHub…" Click="Share_Click" Margin="10,0,0,0" IsEnabled="False"
+                    ToolTip="Opens a new GitHub issue with this result filled in. You can check and edit it before submitting; a GitHub account is needed."/>
+            <Button x:Name="CloseButton" Content="Close" Click="Close_Click" Margin="10,0,0,0"/>
+        </WrapPanel>
+        <TextBox x:Name="ResultText" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                 AcceptsReturn="True" FontFamily="Consolas" FontSize="12" VerticalContentAlignment="Top"
+                 AutomationProperties.Name="Benchmark result"/>
+    </DockPanel>
+</Window>

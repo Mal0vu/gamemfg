@@ -1,0 +1,169 @@
+﻿<Window x:Class="InterpolatIt.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AI Game Frame Generator" Width="720" SizeToContent="Height"
+        MaxHeight="{x:Static SystemParameters.MaximizedPrimaryScreenHeight}" ResizeMode="CanMinimize"
+        Background="#14191A" Foreground="#E7EFE9" WindowStartupLocation="CenterScreen">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="24">
+        <TextBlock Text="AI Game Frame Generator" FontSize="26" FontWeight="SemiBold"/>
+        <TextBlock Text="Source window" Margin="0,22,0,6" FontWeight="SemiBold"/>
+        <DockPanel>
+            <Button DockPanel.Dock="Right" x:Name="RefreshButton" Content="Refresh" Margin="8,0,0,0" Click="Refresh_Click"/>
+            <ComboBox x:Name="WindowList" DisplayMemberPath="Label" AutomationProperties.Name="Source window"
+                      HorizontalAlignment="Stretch" DropDownOpened="WindowList_DropDownOpened"/>
+        </DockPanel>
+
+        <UniformGrid x:Name="HardwareGrid" Columns="2" Margin="0,18,0,0">
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="Graphics card" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <ComboBox x:Name="GpuList" AutomationProperties.Name="Graphics card" DisplayMemberPath="Label"
+                          SelectionChanged="Gpu_Changed"/>
+            </StackPanel>
+            <StackPanel Margin="8,0,0,0">
+                <TextBlock Text="AI engine" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <ComboBox x:Name="EngineList" AutomationProperties.Name="AI engine" SelectedIndex="0"
+                          SelectionChanged="Gpu_Changed">
+                    <ComboBoxItem Content="Automatic" Tag="auto"/>
+                    <ComboBoxItem x:Name="TensorRtItem" Content="TensorRT (NVIDIA RTX)" Tag="tensorrt"/>
+                    <ComboBoxItem Content="DirectML (any graphics card)" Tag="dml"/>
+                </ComboBox>
+            </StackPanel>
+        </UniformGrid>
+        <StackPanel x:Name="InstallPanel" Margin="0,10,0,0" Visibility="Collapsed">
+            <Button x:Name="InstallButton" HorizontalAlignment="Stretch" Click="Install_Click"
+                    ToolTip="Downloads TensorRT from NVIDIA into this application's folder. NVIDIA's license applies and is saved next to it."/>
+            <TextBlock x:Name="InstallText" TextWrapping="Wrap" Foreground="#A5B6AD" Margin="0,6,0,0"/>
+        </StackPanel>
+        <UniformGrid x:Name="OptionsGrid" Columns="2" Margin="0,14,0,0">
+            <StackPanel Margin="0,0,8,12">
+                <TextBlock Text="Output mode" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <ComboBox x:Name="TargetList" AutomationProperties.Name="Output mode"
+                          ToolTip="Match display: as many frames as the screen can show. Multiplier: two, three or four frames per game frame. Or a fixed output rate."
+                          SelectionChanged="Option_Changed"/>
+            </StackPanel>
+            <StackPanel Margin="8,0,0,12">
+                <TextBlock Text="Multiplier" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <ComboBox x:Name="FactorList" AutomationProperties.Name="Multiplier"
+                          SelectedIndex="0" SelectionChanged="Option_Changed">
+                    <ComboBoxItem Content="2×" Tag="2"/>
+                    <ComboBoxItem Content="3×" Tag="3"/>
+                    <ComboBoxItem Content="4×" Tag="4"/>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Margin="0,0,8,12">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                    <TextBlock Text="RIFE model" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="ModelInfoIcon" Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14"
+                               Foreground="#94DF52" Margin="8,2,0,0" Background="Transparent" ToolTipService.InitialShowDelay="150"
+                               AutomationProperties.Name="About this model"/>
+                </StackPanel>
+                <ComboBox x:Name="ModelList" AutomationProperties.Name="RIFE model" SelectionChanged="Model_Changed">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Background="Transparent">
+                                <TextBlock Text="{Binding Label}" MinWidth="110"/>
+                                <TextBlock Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13"
+                                           Margin="8,2,0,0" Background="Transparent" ToolTip="{Binding Tip}"
+                                           ToolTipService.InitialShowDelay="150" ToolTipService.ShowOnDisabled="True"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Margin="8,0,0,12">
+                <TextBlock Text="Flow scale" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <ComboBox x:Name="FlowScaleList" AutomationProperties.Name="Flow scale"
+                          ToolTip="How much of the window's resolution the motion estimation works on. A smaller flow is faster and uses less memory but follows fine motion less precisely; 100% estimates on the native picture at the highest cost. Automatic follows the performance profile."
+                          SelectionChanged="Option_Changed">
+                    <ComboBoxItem Content="Automatic (Profile)" Tag="auto"/>
+                    <ComboBoxItem Content="50% (Fastest)" Tag="50"/>
+                    <ComboBoxItem Content="65%" Tag="65"/>
+                    <ComboBoxItem Content="75% (Balanced)" Tag="75"/>
+                    <ComboBoxItem Content="85%" Tag="85"/>
+                    <ComboBoxItem Content="100% (Native)" Tag="100"/>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="Performance profile" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <ComboBox x:Name="ProfileList" AutomationProperties.Name="Performance profile" SelectedIndex="0"
+                          SelectionChanged="Option_Changed">
+                    <ComboBoxItem Content="Automatic" Tag="auto"/>
+                    <ComboBoxItem Content="Performance" Tag="performance"/>
+                    <ComboBoxItem Content="Balanced" Tag="balanced"/>
+                    <ComboBoxItem Content="Quality" Tag="quality"/>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Margin="8,0,0,0">
+                <TextBlock Text="Presentation" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <ComboBox x:Name="SyncList" AutomationProperties.Name="Presentation"
+                          ToolTip="How generated frames reach the screen. VRR / G-Sync follows the screen and is the smoothest for games. Low latency presents without waiting for the refresh (AllowTearing, the least delay). VSync waits for a fixed refresh interval."
+                          SelectionChanged="Option_Changed">
+                    <ComboBoxItem Content="VRR / G-Sync" Tag="vrr"/>
+                    <ComboBoxItem Content="Low latency (AllowTearing)" Tag="tearing"/>
+                    <ComboBoxItem Content="VSync (Fixed)" Tag="vsync"/>
+                </ComboBox>
+            </StackPanel>
+        </UniformGrid>
+        <UniformGrid x:Name="GameOptionsGrid" Columns="2" Margin="0,14,0,0">
+            <CheckBox x:Name="HudSwitch" Content="Show FPS HUD" Margin="0,0,8,8"
+                      ToolTip="Draws the game, generated and output rate in the top-left corner of the covered window."
+                      Checked="Hud_Changed" Unchecked="Hud_Changed"/>
+            <CheckBox x:Name="GpuPrioritySwitch" Content="High GPU priority" Margin="8,0,0,8"
+                      ToolTip="Asks the GPU scheduler to run this application's work ahead of other programs', so generated frames are not shown a refresh late. Turn it off to leave other GPU work unaffected."
+                      Checked="GpuPriority_Changed" Unchecked="GpuPriority_Changed"/>
+            <CheckBox x:Name="ForegroundHotkeySwitch" Content="Hotkey targets active game" Margin="0,0,8,0"
+                      ToolTip="Ctrl+Alt+I starts frame generation on the game in the foreground. Off uses the source window selected above instead."
+                      Checked="Option_Changed" Unchecked="Option_Changed"/>
+            <CheckBox x:Name="SceneSwitch" Content="Detect scene changes" Margin="8,0,0,0"
+                      ToolTip="Restarts the in-between frames on a hard cut instead of blending across it. Off is faster and is the better default for games."
+                      Checked="Scene_Changed" Unchecked="Scene_Changed"/>
+        </UniformGrid>
+
+        <Button x:Name="ToggleButton" Content="Start frame generation" HorizontalAlignment="Stretch"
+                Background="#94DF52" Foreground="#142006" FontWeight="SemiBold"
+                Margin="0,20,0,0" Height="42" Click="Toggle_Click"/>
+        <TextBlock x:Name="HotkeyText" Text="Ctrl+Alt+I: start/stop on active game  ·  Ctrl+Alt+H: toggle FPS HUD" Margin="0,7,0,0" Foreground="#A5B6AD"/>
+
+        <Border Background="#1E2727" Margin="0,18,0,0" Padding="16" CornerRadius="8">
+            <StackPanel>
+                <TextBlock x:Name="StateText" Text="Frame generation off" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <UniformGrid Columns="3" Margin="0,10,0,8">
+                    <StackPanel>
+                        <TextBlock Text="Game FPS" Foreground="#A5B6AD"/>
+                        <TextBlock x:Name="SourceText" Text="—" FontSize="25"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Generated FPS" Foreground="#A5B6AD"/>
+                        <TextBlock x:Name="GeneratedText" Text="—" FontSize="25"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Output FPS" Foreground="#A5B6AD"/>
+                        <TextBlock x:Name="ActualText" Text="—" FontSize="25"/>
+                    </StackPanel>
+                </UniformGrid>
+                <TextBlock x:Name="DetailText" TextWrapping="Wrap" Foreground="#A5B6AD"
+                           Text="Select a window to begin."/>
+                <TextBlock x:Name="EffectsText" TextWrapping="Wrap" Foreground="#A5B6AD" Margin="0,6,0,0"/>
+                <TextBlock x:Name="GpuText" TextWrapping="Wrap" Foreground="#A5B6AD" Margin="0,6,0,0"/>
+            </StackPanel>
+        </Border>
+        <DockPanel Margin="0,14,0,0">
+            <StackPanel DockPanel.Dock="Right" Margin="12,0,0,0">
+                <Button x:Name="AboutButton" Content="About and licenses" HorizontalAlignment="Stretch" Click="About_Click"/>
+                <Button x:Name="BenchmarkButton" Content="Benchmark" HorizontalAlignment="Stretch" Margin="0,8,0,0"
+                        Click="Benchmark_Click"
+                        ToolTip="Measures this graphics card with a built-in test scene in about a minute. You can share the result on GitHub."/>
+                <Button x:Name="DiagnosticsButton" Content="Copy diagnostics" HorizontalAlignment="Stretch" Margin="0,8,0,0"
+                        Click="Diagnostics_Click"
+                        ToolTip="Copies the system details, the present status and the log of this run to the clipboard, to paste into a GitHub issue or a message. No window titles, file names or user names."/>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="System" FontWeight="SemiBold"/>
+                <TextBlock x:Name="SystemText" TextWrapping="Wrap" Foreground="#A5B6AD" Margin="0,4,0,0"
+                           AutomationProperties.Name="System information"/>
+            </StackPanel>
+        </DockPanel>
+    </StackPanel>
+    </ScrollViewer>
+</Window>

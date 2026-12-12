@@ -1,0 +1,29 @@
+AI Game Frame Generator
+
+Requirements
+  Windows 11 24H2 or newer and a DirectX 12 graphics card.
+  An NVIDIA RTX card (20, 30, 40 or 50 series) is needed for TensorRT. GTX, AMD, Intel and other cards use DirectML.
+  Run the game in windowed or borderless-fullscreen mode; exclusive fullscreen cannot be captured.
+
+Start
+  1. Extract the whole ZIP file to a normal folder, for example on the desktop.
+  2. Double-click AIVideoFrameGeneration.exe. The name is kept from earlier releases. Windows may warn about an
+     unknown publisher, because the program is not signed.
+  3. Start the game, choose its window under "Source window" and click "Start frame generation".
+     Ctrl+Alt+I starts and stops it, and targets the game in front when "Hotkey targets active game" is on.
+     Ctrl+Alt+H toggles the FPS HUD over the game.
+  4. "Output mode" starts on "Multiplier" with "2x". Keep it, choose 3x or 4x, or pick "Match display" for every
+     refresh of the screen or a fixed FPS target.
+  5. Leave "Presentation" on "VRR / G-Sync" for an adaptive-refresh display. "Low latency (AllowTearing)" has the
+     least delay; "VSync (Fixed)" waits for a fixed refresh interval.
+  6. Leave "Flow scale" on "Automatic (Profile)", or pick 50% to 100%. A lower flow is faster and uses less memory.
+  7. "High GPU priority" is on by default so generated frames are not shown a refresh late. Turn it off if other
+     GPU work must not be affected.
+  8. On an NVIDIA RTX card, click "Download TensorRT from NVIDIA" once. It comes directly from NVIDIA under
+     NVIDIA's license. Without it the program runs on DirectML. On a two-card machine, "Secondary GPU offload"
+     in the "Graphics card" list runs inference on the second card.
+
+The first time a model and picture size are used with TensorRT, it is compiled for the card in the background.
+This takes one or two minutes, and frame generation keeps running on DirectML meanwhile.
+
+Closing the window stops everything. Nothing is installed in Windows. To remove the program, delete its folder.

@@ -1,0 +1,28 @@
+name: Benchmark result
+description: Share what the Benchmark button measured on your graphics card
+title: "Benchmark: "
+labels: [benchmark]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing! The **Share on GitHub** button of the Benchmark window fills this in.
+        It holds only the graphics card, driver, Windows version, display and the measured numbers. Check it before you submit.
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Result
+      description: As the app wrote it. Please don't change the numbers.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. Anything that was running at the same time, a laptop on battery, an overclock, how it looked.

@@ -1,0 +1,10 @@
+/AIVideoFrameGeneration.exe
+/data/
+/runtime/
+/.work/
+/engine/artifacts/
+/engine/models/
+**/bin/
+**/obj/
+/dist/
+__pycache__/

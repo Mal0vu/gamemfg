@@ -1,0 +1,20 @@
+<Window x:Class="InterpolatIt.App.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About and licenses" Width="760" Height="640" MinWidth="480" MinHeight="360"
+        Background="#14191A" Foreground="#E7EFE9" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DockPanel Margin="24">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="AI Game Frame Generator" FontSize="22" FontWeight="SemiBold"/>
+            <TextBlock x:Name="VersionText" Foreground="#A5B6AD" Margin="0,2,0,0"/>
+            <TextBlock TextWrapping="Wrap" Margin="0,12,0,0"
+                       Text="Free software. All processing happens on this PC. The in-between frames are made with RIFE by hzwer (Practical-RIFE), and the engine is based on Interpolate-it by Erik Robberts. Thank you to both, and to everyone listed below."/>
+            <TextBlock TextWrapping="Wrap" Margin="0,8,0,0" Foreground="#A5B6AD"
+                       Text="Made by bozsi-debug with OpenAI Codex and Anthropic Claude Code. https://github.com/bozsi-debug/AiFrameGenerator"/>
+            <TextBlock Text="Licenses" FontWeight="SemiBold" Margin="0,16,0,6"/>
+        </StackPanel>
+        <TextBox x:Name="NoticesText" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                 AcceptsReturn="True" FontFamily="Consolas" FontSize="12" VerticalContentAlignment="Top"
+                 AutomationProperties.Name="Third-party notices"/>
+    </DockPanel>
+</Window>
